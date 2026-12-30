@@ -138,9 +138,9 @@ const HOWTO_TRANSFER_SCHEMA: Record<string, unknown> = {
 export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/': {
     path: '/',
-    title: 'BeatHop — Free Spotify Library & Playlist Transfer Tool (No Track Limits)',
+    title: 'BeatHop — Free Spotify Library Transfer (No Limits)',
     description:
-      'Transfer unlimited Liked Songs, playlists, saved albums, followed artists & podcasts between Spotify accounts for $0 forever. 100% browser-local PKCE, dry-run diff preview, duplicate-free resume, and verified completion.',
+      'Transfer unlimited Liked Songs, playlists, albums, artists & podcasts between Spotify accounts for $0. 100% in-browser with dry-run preview & safe resume.',
     keywords:
       'transfer spotify library free, move spotify playlists to another account free, transfer spotify liked songs free, free alternative to tunemymusic, free alternative to soundiiz, spotify account migration, zero server spotify transfer',
     ogType: 'website',
@@ -148,9 +148,9 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/compare': {
     path: '/compare',
-    title: 'BeatHop ($0 Forever) vs TuneFerry, TuneMyMusic, Soundiiz & FreeYourMusic',
+    title: 'BeatHop ($0) vs TuneMyMusic, Soundiiz & TuneFerry',
     description:
-      'Honest side-by-side comparison of Spotify library transfer tools. Move unlimited Liked Songs and playlists between Spotify accounts for $0 with zero servers and no 500-track cap.',
+      'Compare Spotify transfer tools side by side. Move unlimited Liked Songs and playlists between Spotify accounts for $0 with zero servers and no track cap.',
     keywords:
       'free alternative to tunemymusic, free alternative to soundiiz, tuneferry alternative free, freeyourmusic free alternative, transfer over 500 spotify tracks free',
     ogType: 'website',
@@ -168,10 +168,9 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   [GUIDE_PATH]: {
     path: GUIDE_PATH,
-    title:
-      'How to Transfer Spotify Liked Songs & Playlists to Another Account Free (No 500-Track Limit) | BeatHop',
+    title: 'Transfer Spotify Library to Another Account Free',
     description:
-      'Complete step-by-step guide to transferring your entire Spotify library (Liked Songs, playlists, saved albums, followed artists, podcasts) to a new Spotify account for $0 in your browser.',
+      'Step-by-step guide to move unlimited Liked Songs, playlists, albums, artists & podcasts to another Spotify account for $0 directly in your browser.',
     keywords:
       'how to transfer spotify liked songs to another account free, move spotify library to new account, transfer spotify playlists without 500 song limit, copy spotify account free',
     ogType: 'article',
@@ -196,9 +195,9 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/setup': {
     path: '/setup',
-    title: '60-Second Spotify Developer App Setup Guide (Free PKCE) | BeatHop',
+    title: '60-Second Spotify App Setup Guide | BeatHop',
     description:
-      'Configure your free Personal-tier Spotify Client ID and Redirect URI in 60 seconds so BeatHop transfers your Spotify library 100% in your browser with zero servers.',
+      'Set up your free Personal-tier Spotify Client ID and Redirect URI in 60 seconds so BeatHop copies your library 100% in-browser with zero servers.',
     keywords:
       'spotify developer client id setup, spotify pkce redirect uri, beathop setup guide, transfer spotify personal tier',
     ogType: 'website',
@@ -206,26 +205,26 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/privacy': {
     path: '/privacy',
-    title: 'Privacy, Zero-Server Security & Local Data Handling | BeatHop',
+    title: 'Privacy & Zero-Server Security | BeatHop',
     description:
-      'How BeatHop protects your Spotify account: RFC 7636 PKCE, strictly read-only Source scopes, strict Content Security Policy, zero backend storage, and one-click local data wipe.',
+      'How BeatHop protects your Spotify account: PKCE OAuth, read-only Source scopes, strict CSP, zero backend storage, and one-click local data wipe.',
     keywords:
       'spotify transfer privacy, zero server spotify tool, browser local pkce spotify, open source spotify transfer',
     ogType: 'website',
   },
   '/support': {
     path: '/support',
-    title: 'Support BeatHop — Buy PumPumPum a Voluntary $2 Coffee',
+    title: 'Support BeatHop — Buy a Voluntary $2 Coffee',
     description:
-      'BeatHop is 100% free forever with no subscriptions or track limits. Optionally buy PumPumPum a $2 coffee on Ko-fi to help cover domain costs.',
+      'BeatHop is 100% free forever with no subscriptions or track limits. Optionally buy PumPumPum a $2 coffee on Ko-fi to help cover domain renewal costs.',
     keywords: 'support beathop, buy beathop a coffee, free spotify transfer tool',
     ogType: 'website',
   },
   '/app': {
     path: '/app',
-    title: 'Transfer Workspace & Interactive Demo | BeatHop',
+    title: 'Transfer Workspace & Demo | BeatHop',
     description:
-      'Connect your Source and Destination Spotify accounts or launch the no-login Interactive Demo to preview dry-run diffs, live 5-category progress, and verified reconciliation.',
+      'Connect Source and Destination Spotify accounts or launch the no-login Demo to preview dry-run diffs, live progress bars, and verified results.',
     keywords: 'beathop workspace, spotify transfer workspace, spotify library diff preview',
     robots: 'index, follow',
     ogType: 'website',
