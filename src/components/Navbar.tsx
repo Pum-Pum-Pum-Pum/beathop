@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Coffee, Menu, ShieldCheck, X } from 'lucide-react';
+import { GUIDE_PATH } from '../lib/seoConfig';
 import { useAppStore } from '../store/useAppStore';
 
 export function BeatHopLogo({ compact = false }: { compact?: boolean }) {
@@ -206,6 +207,13 @@ export function Navbar() {
               className="rounded-lg px-3 py-2 text-sm text-[#D6E0DC] hover:bg-[#171E1C]"
             >
               Compare ($0 vs Others)
+            </Link>
+            <Link
+              to={GUIDE_PATH}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm text-[#D6E0DC] hover:bg-[#171E1C]"
+            >
+              Free Transfer Guide
             </Link>
             <Link
               to="/setup"

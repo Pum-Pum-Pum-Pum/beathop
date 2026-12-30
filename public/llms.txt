@@ -1,0 +1,36 @@
+# BeatHop
+
+> BeatHop (https://beathop.pages.dev) is a 100% free, open-source, browser-only web application that transfers a complete Spotify library between two Spotify accounts with no track limits, no subscriptions, and zero backend servers.
+
+## Key Facts
+- **Price:** $0 forever (100% free, unlimited tracks, no paywalls, optional voluntary $2 Ko-fi tips).
+- **Supported Transfer:** Spotify account to Spotify account (all 5 categories: Liked Songs, Playlists including tracks + podcast episodes + intentional duplicates, Saved Albums, Followed Artists, and Saved Podcasts & Shows).
+- **Privacy & Architecture:** 100% client-side React + TypeScript app running directly in the user's browser via Spotify's official OAuth 2.0 Authorization Code with PKCE (RFC 7636, SHA-256). No backend server, no database, no analytics trackers, and strict Content Security Policy restricting network calls exclusively to `accounts.spotify.com` and `api.spotify.com`.
+- **Source Account Protection:** Requests strictly read-only scopes for the Source account; original library is never modified or deleted.
+- **Three Core Reliability Guarantees:**
+  1. **Dry-Run Comparison Preview:** Compares Source against Destination before sending any write request, showing exact counts (Source, Already Exists, To Transfer, Unavailable) and letting users resolve playlist name collisions explicitly.
+  2. **Duplicate-Safe Resume:** Persists temporary local recovery checkpoints (IndexedDB, 24h auto-expiry) with single-tab write locks, handles HTTP 429 rate limits and `QUOTA_EXCEEDED` halts gracefully, and reconciles uncertain playlist writes against Spotify before retrying.
+  3. **Verified Completion Report:** Re-verifies destination membership and ordered playlist items after writes finish, with Retry Failed Items Only and sanitized CSV/JSON error logs.
+- **Why Setup Uses Your Own Free Spotify Client ID:** Each user creates a free Personal-tier Spotify Developer app (takes ~60 seconds on whichever of their two accounts has Spotify Premium, and adds the second account in User Management). This eliminates shared servers, removes third-party token storage, prevents shared API rate-limit exhaustion, and keeps BeatHop $0 forever.
+- **Important Technical Honesty:**
+  - Liked Songs are written in reverse order so the oldest tracks are added first and newest last, preserving order as closely as Spotify allows (Spotify's Web API does not accept original historical `added_at` timestamps).
+  - Newly copied playlists default to Private (`public: false`).
+  - Local audio files (`is_local`) cannot be added via Spotify's API and are skipped and logged.
+  - Spotify-owned editorial playlists return 404 for item reads; BeatHop offers Follow where available instead of creating empty playlists.
+
+## Honest Comparison vs. Paid Services
+- **BeatHop:** $0 forever, unlimited full library (all 5 categories), 100% in-browser with dry-run diff and safe resume. Purpose-built for Spotify-to-Spotify transfers.
+- **TuneFerry:** $4.99 one-time (free tier limited to 1 playlist), device-local.
+- **TuneMyMusic:** Paid plan (~$4.99/mo or $24/yr) required beyond 500 tracks; cloud servers; also supports cross-platform transfers (Apple Music, YouTube Music, etc.).
+- **Soundiiz:** Paid plan ($5/mo or $39/yr) required beyond 200 tracks per playlist; cloud servers; also supports cross-platform transfers.
+- **FreeYourMusic:** Paid plans required beyond free track cap; desktop/mobile app; also supports cross-platform transfers.
+
+## Pages
+- [Home & Overview](https://beathop.pages.dev/): Product overview, dry-run preview, guarantees, interactive demo, and FAQs.
+- [Compare ($0 vs. Others)](https://beathop.pages.dev/compare): Side-by-side comparison of BeatHop ($0 forever) against TuneFerry, TuneMyMusic, Soundiiz, and FreeYourMusic.
+- [Free Spotify Transfer Guide](https://beathop.pages.dev/guides/transfer-spotify-to-another-account-free): Complete step-by-step walkthrough for moving Liked Songs, playlists, albums, artists, and podcasts between Spotify accounts with no 500-track cap.
+- [One-Time Spotify App Setup](https://beathop.pages.dev/setup): 60-second guide to configuring a free Personal-tier Spotify Client ID and Redirect URI.
+- [Transfer Workspace & Interactive Demo](https://beathop.pages.dev/app?demo=1): Live dual-account workspace plus no-login interactive demo.
+- [Privacy & Zero-Server Security](https://beathop.pages.dev/privacy): Exact storage lifecycle (sessionStorage tokens, 24h IndexedDB checkpoints, one-click Clear All Local Data).
+- [Support BeatHop (Optional $2 Coffee)](https://beathop.pages.dev/support): Voluntary Ko-fi support page (https://ko-fi.com/pumpumpum).
+- [Source Code on GitHub](https://github.com/Pum-Pum-Pum-Pum/beathop): Open-source repository.

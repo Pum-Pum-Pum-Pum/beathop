@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { CompareSection } from '../components/CompareSection';
 import { BeatHopLogo, Navbar } from '../components/Navbar';
+import { GITHUB_URL, GUIDE_PATH } from '../lib/seoConfig';
 import { useAppStore } from '../store/useAppStore';
 
 const PREVIEW_ROWS = [
@@ -561,6 +562,9 @@ export function LandingPage() {
             <Link to="/compare" className="hover:text-[#F3F7F5]">
               Compare ($0)
             </Link>
+            <Link to={GUIDE_PATH} className="hover:text-[#F3F7F5]">
+              Transfer Guide
+            </Link>
             <Link to="/setup" className="hover:text-[#F3F7F5]">
               Setup Guide
             </Link>
@@ -568,8 +572,16 @@ export function LandingPage() {
               Workspace
             </Link>
             <Link to="/privacy" className="hover:text-[#F3F7F5]">
-              Privacy & Local Data
+              Privacy &amp; Local Data
             </Link>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#F3F7F5]"
+            >
+              Open Source (GitHub)
+            </a>
             <Link
               to="/support"
               className="inline-flex items-center gap-1 font-medium text-amber-300 hover:text-amber-200"

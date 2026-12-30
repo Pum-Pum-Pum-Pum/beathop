@@ -34,10 +34,17 @@ function cspPlugin(): Plugin {
             "base-uri 'self'",
           ].join('; ');
 
-      return html.replace(
+      let out = html.replace(
         '<!-- BEATHOP_CSP -->',
         `<meta http-equiv="Content-Security-Policy" content="${csp}" />`
       );
+      if (!isBuild) {
+        out = out.replace(
+          '<!-- BEATHOP_HEAD -->',
+          `<title>BeatHop — Free Spotify Library &amp; Playlist Transfer Tool</title>`
+        );
+      }
+      return out;
     },
   };
 }

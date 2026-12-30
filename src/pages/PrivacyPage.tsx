@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Database, Lock, ShieldCheck, Trash2 } from 'lucide-react';
+import {
+  CheckCircle2,
+  Code2,
+  Database,
+  ExternalLink,
+  Lock,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import { Navbar } from '../components/Navbar';
+import { GITHUB_URL } from '../lib/seoConfig';
 import { useAppStore } from '../store/useAppStore';
 
 export function PrivacyPage() {
@@ -19,7 +28,7 @@ export function PrivacyPage() {
 
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#1ED760]">
-          Privacy & Data Handling
+          Privacy &amp; Data Handling
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight">
           Zero servers. Minimal local storage. Full control.
@@ -72,12 +81,35 @@ export function PrivacyPage() {
             </div>
             <p className="mt-2 text-xs leading-relaxed text-[#95A89F]">
               To respect Spotify Developer Terms regarding persistent content
-              copies, real-data JSON export is disabled by default
-              (<code className="font-mono">VITE_ENABLE_DATA_EXPORT=false</code>).
+              copies, real-data JSON export is disabled by default (
+              <code className="font-mono">VITE_ENABLE_DATA_EXPORT=false</code>).
               Synthetic fixture validation and sanitized error logs (scrubbed of
               tokens and protected against spreadsheet CSV formulas) remain
               available for safe testing and troubleshooting.
             </p>
+          </section>
+
+          <section className="rounded-2xl border border-[#1D2724] bg-[#111615] p-5">
+            <div className="flex items-center gap-2.5">
+              <Code2 className="h-4 w-4 text-[#1ED760]" />
+              <h2 className="text-base font-semibold">
+                100% Open-Source &amp; Verifiable Code
+              </h2>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[#95A89F]">
+              Don’t take privacy promises on faith — BeatHop’s complete source code,
+              Content Security Policy, and PKCE implementation are public and auditable
+              on GitHub.
+            </p>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#253B30] bg-[#0F2017] px-3.5 py-1.5 text-xs font-semibold text-[#85E4A5] transition hover:bg-[#142B1F]"
+            >
+              Inspect Source Code on GitHub
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </section>
         </div>
 

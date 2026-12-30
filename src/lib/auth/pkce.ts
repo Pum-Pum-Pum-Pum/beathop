@@ -53,7 +53,8 @@ export function checkGrantedScopes(
 
 export function getRedirectUri(): string {
   if (typeof window === 'undefined') {
-    return '/callback';
+    const site = (import.meta.env?.VITE_SITE_URL || 'https://beathop.pages.dev').replace(/\/+$/, '');
+    return `${site}/callback`;
   }
   const cleanOrigin = window.location.origin.replace(/\/+$/, '');
   return `${cleanOrigin}/callback`;

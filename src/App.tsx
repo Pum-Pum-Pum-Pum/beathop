@@ -1,11 +1,13 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
+import { GUIDE_PATH, useRouteSeo } from './lib/seoConfig';
 import { CallbackPage } from './pages/CallbackPage';
 import { ComparePage } from './pages/ComparePage';
 import { LandingPage } from './pages/LandingPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { SetupPage } from './pages/SetupPage';
 import { SupportPage } from './pages/SupportPage';
+import { TransferGuidePage } from './pages/TransferGuidePage';
 import { WorkspacePage } from './pages/WorkspacePage';
 
 function NotFoundPage() {
@@ -37,12 +39,20 @@ function NotFoundPage() {
   );
 }
 
-export function App() {
+function SeoSync() {
+  const { pathname } = useLocation();
+  useRouteSeo(pathname);
+  return null;
+}
+
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
+      <SeoSync />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/compare" element={<ComparePage />} />
+        <Route path={GUIDE_PATH} element={<TransferGuidePage />} />
         <Route path="/support" element={<SupportPage />} />
         <Route path="/setup" element={<SetupPage />} />
         <Route path="/app" element={<WorkspacePage />} />
@@ -50,6 +60,14 @@ export function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

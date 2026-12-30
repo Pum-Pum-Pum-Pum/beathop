@@ -1,0 +1,42 @@
+# BeatHop — Allow search engines and AI search/answer crawlers
+User-agent: *
+Allow: /
+Disallow: /callback
+
+User-agent: Googlebot
+Allow: /
+Disallow: /callback
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /callback
+
+User-agent: Bingbot
+Allow: /
+Disallow: /callback
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /callback
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /callback
+
+User-agent: GPTBot
+Allow: /
+Disallow: /callback
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /callback
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /callback
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /callback
+
+Sitemap: https://beathop.pages.dev/sitemap.xml

@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderRoute } from '../../entry-server';
 import { AccountConnectPanel } from '../../components/AccountConnectPanel';
 import { CompareSection } from '../../components/CompareSection';
 import { SetupPage } from '../../pages/SetupPage';
 import { SupportPage } from '../../pages/SupportPage';
+import { GUIDE_PATH } from '../seoConfig';
 import { useAppStore } from '../../store/useAppStore';
 import { createSyntheticBackupFixture, validateBackupJsonText } from '../backup/backupValidator';
 import { copyTextToClipboard } from '../clipboard';
@@ -283,5 +285,24 @@ describe('Sanity Bug Fixes & UX Regressions (BUG-01, BUG-02, Badges, Clipboard, 
     expect(
       screen.getByRole('link', { name: /Support \$6 on Ko-fi \(3 Coffees\)/i })
     ).toHaveAttribute('href', 'https://ko-fi.com/pumpumpum');
+  });
+
+  it('pre-renders static HTML and structured JSON-LD metadata for search engines and AI crawlers', () => {
+    const home = renderRoute('/');
+    expect(home.html).toContain('100% Free');
+    expect(home.html).toContain('Why not the others?');
+    expect(home.head).toContain('<link rel="canonical" href="https://beathop.pages.dev/" />');
+    expect(home.head).toContain('https://beathop.pages.dev/og-image.png');
+    expect(home.head).toContain('"@type":"WebApplication"');
+    expect(home.head).toContain('"@type":"FAQPage"');
+
+    const guide = renderRoute(GUIDE_PATH);
+    expect(guide.html).toContain('How to Transfer Spotify Liked Songs');
+    expect(guide.head).toContain(`href="https://beathop.pages.dev${GUIDE_PATH}"`);
+    expect(guide.head).toContain('"@type":"Article"');
+    expect(guide.head).toContain('"@type":"HowTo"');
+
+    const callback = renderRoute('/callback');
+    expect(callback.head).toContain('content="noindex, nofollow"');
   });
 });

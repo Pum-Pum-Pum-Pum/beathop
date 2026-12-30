@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CompareSection } from '../components/CompareSection';
 import { BeatHopLogo, Navbar } from '../components/Navbar';
+import { GITHUB_URL, GUIDE_PATH } from '../lib/seoConfig';
 
 export function ComparePage() {
   return (
@@ -41,6 +42,9 @@ export function ComparePage() {
             <Link to="/" className="hover:text-[#F3F7F5]">
               Overview
             </Link>
+            <Link to={GUIDE_PATH} className="hover:text-[#F3F7F5]">
+              Transfer Guide
+            </Link>
             <Link to="/setup" className="hover:text-[#F3F7F5]">
               Setup Guide
             </Link>
@@ -50,6 +54,14 @@ export function ComparePage() {
             <Link to="/privacy" className="hover:text-[#F3F7F5]">
               Privacy
             </Link>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#F3F7F5]"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </footer>
