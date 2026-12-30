@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertOctagon,
   AlertTriangle,
   CheckCircle2,
   Clock,
+  Coffee,
   Download,
+  ExternalLink,
   Pause,
   Play,
   RefreshCw,
@@ -24,6 +27,7 @@ import type {
   VerificationReport,
 } from '../types/spotify';
 import { downloadErrorLog } from '../lib/backup/backupExporter';
+import { SUPPORT_CONFIG } from '../lib/supportConfig';
 
 interface TransferDashboardProps {
   isTransferring: boolean;
@@ -441,6 +445,46 @@ export function TransferDashboard(props: TransferDashboardProps) {
               ))}
             </ul>
           )}
+        </div>
+      )}
+
+      {/* Voluntary Post-Verification Coffee Tip Card */}
+      {verificationReport && verificationReport.status === 'verified' && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/[0.08] via-[#121715] to-[#0E1813] p-4">
+          <div className="flex items-start gap-3">
+            <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/15 text-amber-300">
+              <Coffee className="h-4 w-4" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-[#F3F7F5]">
+                Verified for $0 — zero duplicates.
+              </p>
+              <p className="mt-0.5 text-xs text-[#9AB0A6]">
+                BeatHop is 100% free with no servers or subscriptions. Saved you time? Buy{' '}
+                <strong className="text-[#E9F2EE]">{SUPPORT_CONFIG.creatorName}</strong> a voluntary{' '}
+                <strong className="text-amber-300">${SUPPORT_CONFIG.coffeePriceUsd} coffee</strong>{' '}
+                to help cover domain costs.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={SUPPORT_CONFIG.kofiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-[#1A1304] transition hover:bg-amber-300"
+            >
+              <Coffee className="h-3.5 w-3.5" />
+              Buy a ${SUPPORT_CONFIG.coffeePriceUsd} Coffee on Ko-fi
+              <ExternalLink className="h-3 w-3" />
+            </a>
+            <Link
+              to="/support"
+              className="rounded-full border border-[#283832] bg-[#111615] px-3.5 py-2 text-xs font-medium text-[#CFE0D8] transition hover:bg-[#19231F]"
+            >
+              Support Page
+            </Link>
+          </div>
         </div>
       )}
 

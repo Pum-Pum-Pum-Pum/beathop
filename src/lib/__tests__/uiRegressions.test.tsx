@@ -2,7 +2,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AccountConnectPanel } from '../../components/AccountConnectPanel';
+import { CompareSection } from '../../components/CompareSection';
 import { SetupPage } from '../../pages/SetupPage';
+import { SupportPage } from '../../pages/SupportPage';
 import { useAppStore } from '../../store/useAppStore';
 import { createSyntheticBackupFixture, validateBackupJsonText } from '../backup/backupValidator';
 import { copyTextToClipboard } from '../clipboard';
@@ -247,5 +249,39 @@ describe('Sanity Bug Fixes & UX Regressions (BUG-01, BUG-02, Badges, Clipboard, 
     expect(state.sourceSession?.role).toBe('source');
     expect(state.destinationSession?.profile.accountId).toBe('acct-A');
     expect(state.destinationSession?.role).toBe('destination');
+  });
+
+  it('renders CompareSection with BeatHop at $0 forever alongside competitor columns', () => {
+    render(
+      <MemoryRouter>
+        <CompareSection showCta />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText('Why not the others?')).toBeInTheDocument();
+    expect(screen.getByText('$0 forever')).toBeInTheDocument();
+    expect(screen.getByText('Unlimited (full library)')).toBeInTheDocument();
+    expect(screen.getByText('TuneFerry')).toBeInTheDocument();
+    expect(screen.getByText('TuneMyMusic')).toBeInTheDocument();
+    expect(screen.getByText('Soundiiz')).toBeInTheDocument();
+    expect(screen.getByText('FreeYourMusic')).toBeInTheDocument();
+  });
+
+  it('renders SupportPage wired to ko-fi.com/pumpumpum with $2 default coffee and interactive tier picker', () => {
+    render(
+      <MemoryRouter>
+        <SupportPage />
+      </MemoryRouter>
+    );
+
+    const kofiLink = screen.getByRole('link', { name: /Support \$2 on Ko-fi \(1 Coffee\)/i });
+    expect(kofiLink).toHaveAttribute('href', 'https://ko-fi.com/pumpumpum');
+    expect(screen.getByText('https://ko-fi.com/pumpumpum')).toBeInTheDocument();
+    expect(screen.getByText('GrabPay')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /3 Coffees/i }));
+    expect(
+      screen.getByRole('link', { name: /Support \$6 on Ko-fi \(3 Coffees\)/i })
+    ).toHaveAttribute('href', 'https://ko-fi.com/pumpumpum');
   });
 });

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Menu, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Coffee, Menu, ShieldCheck, X } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 
 export function BeatHopLogo({ compact = false }: { compact?: boolean }) {
@@ -77,10 +77,10 @@ export function Navbar() {
                 Guarantees
               </a>
               <a
-                href="#what-moves"
+                href="#compare"
                 className="rounded-full px-3.5 py-1.5 text-sm text-[#A3B3AC] transition hover:bg-[#19221F] hover:text-[#F3F7F5]"
               >
-                What copies
+                Compare
               </a>
               <a
                 href="#how-it-works"
@@ -108,6 +108,16 @@ export function Navbar() {
                 className="rounded-full px-3.5 py-1.5 text-sm text-[#A3B3AC] transition hover:bg-[#19221F] hover:text-[#F3F7F5]"
               >
                 Overview
+              </Link>
+              <Link
+                to="/compare"
+                className={`rounded-full px-3.5 py-1.5 text-sm transition ${
+                  pathname === '/compare'
+                    ? 'bg-[#1A2622] font-medium text-[#F3F7F5]'
+                    : 'text-[#A3B3AC] hover:bg-[#19221F] hover:text-[#F3F7F5]'
+                }`}
+              >
+                Compare
               </Link>
               <Link
                 to="/setup"
@@ -145,10 +155,21 @@ export function Navbar() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
-          <span className="hidden items-center gap-1.5 rounded-full border border-[#1E2B26] bg-[#0F1714] px-3 py-1 text-xs font-medium text-[#8EC9A4] lg:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[#1E2B26] bg-[#0F1714] px-3 py-1 text-xs font-medium text-[#8EC9A4] xl:inline-flex">
             <ShieldCheck className="h-3.5 w-3.5 text-[#1ED760]" />
             100% In-Browser
           </span>
+          <Link
+            to="/support"
+            className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition sm:inline-flex ${
+              pathname === '/support'
+                ? 'border-amber-400/60 bg-amber-500/20 text-amber-100'
+                : 'border-amber-500/30 bg-amber-500/10 text-amber-200 hover:border-amber-400/50 hover:bg-amber-500/20'
+            }`}
+          >
+            <Coffee className="h-3.5 w-3.5 text-amber-400" />
+            Buy a Coffee
+          </Link>
           <Link
             to={primaryHref}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#1ED760] px-4 py-2 text-sm font-semibold text-[#06120B] transition hover:bg-[#2BE46D] active:scale-[0.98]"
@@ -180,6 +201,13 @@ export function Navbar() {
               Overview
             </Link>
             <Link
+              to="/compare"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm text-[#D6E0DC] hover:bg-[#171E1C]"
+            >
+              Compare ($0 vs Others)
+            </Link>
+            <Link
               to="/setup"
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 text-sm text-[#D6E0DC] hover:bg-[#171E1C]"
@@ -199,6 +227,14 @@ export function Navbar() {
               className="rounded-lg px-3 py-2 text-sm text-[#D6E0DC] hover:bg-[#171E1C]"
             >
               Privacy & Data
+            </Link>
+            <Link
+              to="/support"
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 inline-flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm font-medium text-amber-200 hover:bg-amber-500/20"
+            >
+              <Coffee className="h-4 w-4 text-amber-400" />
+              Buy Me a $2 Coffee
             </Link>
           </div>
         </div>

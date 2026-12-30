@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
+  Coffee,
   Disc3,
   Heart,
   ListMusic,
@@ -14,6 +15,7 @@ import {
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
+import { CompareSection } from '../components/CompareSection';
 import { BeatHopLogo, Navbar } from '../components/Navbar';
 import { useAppStore } from '../store/useAppStore';
 
@@ -357,6 +359,9 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Compare vs Other Tools ($0 Forever) */}
+      <CompareSection showCta />
+
       {/* Quick Visual Demo & Screenshot Showcase */}
       <section id="demo" className="border-b border-[#17201D] py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -552,7 +557,10 @@ export function LandingPage() {
               affiliated with or endorsed by Spotify AB.
             </p>
           </div>
-          <div className="flex flex-wrap gap-5 text-xs text-[#92A69D]">
+          <div className="flex flex-wrap items-center gap-5 text-xs text-[#92A69D]">
+            <Link to="/compare" className="hover:text-[#F3F7F5]">
+              Compare ($0)
+            </Link>
             <Link to="/setup" className="hover:text-[#F3F7F5]">
               Setup Guide
             </Link>
@@ -561,6 +569,13 @@ export function LandingPage() {
             </Link>
             <Link to="/privacy" className="hover:text-[#F3F7F5]">
               Privacy & Local Data
+            </Link>
+            <Link
+              to="/support"
+              className="inline-flex items-center gap-1 font-medium text-amber-300 hover:text-amber-200"
+            >
+              <Coffee className="h-3.5 w-3.5" />
+              Buy Me a Coffee
             </Link>
           </div>
         </div>

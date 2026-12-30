@@ -1,9 +1,11 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { CallbackPage } from './pages/CallbackPage';
+import { ComparePage } from './pages/ComparePage';
 import { LandingPage } from './pages/LandingPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { SetupPage } from './pages/SetupPage';
+import { SupportPage } from './pages/SupportPage';
 import { WorkspacePage } from './pages/WorkspacePage';
 
 function NotFoundPage() {
@@ -40,6 +42,8 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/compare" element={<ComparePage />} />
+        <Route path="/support" element={<SupportPage />} />
         <Route path="/setup" element={<SetupPage />} />
         <Route path="/app" element={<WorkspacePage />} />
         <Route path="/callback" element={<CallbackPage />} />

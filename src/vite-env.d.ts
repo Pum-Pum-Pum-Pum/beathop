@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_ENABLE_DATA_EXPORT?: string;
+  readonly VITE_KOFI_URL?: string;
 }
 
 interface ImportMeta {
